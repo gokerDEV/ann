@@ -1,71 +1,48 @@
-ann
-===
+<a href="https://goker.dev">
+  <img align="right" src="https://raw.githubusercontent.com/gokerDEV/ann/master/assets/logo-animation.svg" width="44" alt="goker" />
+</a>
 
-###Artificial Neural Network (Backpropagation)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-111113.svg)](#)
+[![Series: The Return of the Living Dead](https://img.shields.io/badge/series-living%20dead-111113.svg)](https://goker.me/the-return-of-the-living-dead)
 
-This is a Python Multilayer Backpropagation ANN sample. The network has __3 neurons__. The _2 inputs_ are **N1**, **N2** and _the output_ is **N3**.
-It calculates neurons' weights by the signum function. It stops learning by the number of iterations or error ratio value.
-It generates both text and graphical results (with decision boundaries) when the learning is finished.
+# ann
 
-####The Signum Function:
+Interactive **SVG Artificial Neural Network & Backpropagation** visual lab in zero-dependency TypeScript — resurrected from goker's November 2014 Python backpropagation script.
 
-    def sigma(x):
-    return 1 / (1 + math.exp(-x))
+**[Open Interactive SVG Neural Network Lab →](https://gokerdev.github.io/ann/)**
 
-####Sample Input (XOR):
+---
 
-    dataset = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]
+## What You Can Explore
 
-####Sample Output (XOR):
+- **Live SVG Neural Network Graph:** Edge thickness and color (`blue = +w`, `red = −w`) update continuously during training; hover any edge or neuron to inspect its exact weight, bias, activation, and gradient `∂L/∂w`.
+- **2D Decision Surface & Hidden Hyperplanes:** Visualize each hidden neuron's linear boundary (`w₁x + w₂y + b = 0`) right over goker's original 2014 30-point homework dataset, **XOR**, **Concentric Circle**, or **Linear** datasets.
+- **Interactive Architecture & Activations:** Switch between `2–2–1` (original 2014), `2–3–1`, `2–4–1`, and `2–5–3–1`, compare **Sigmoid**, **Tanh**, and **Leaky ReLU**, and watch the live **MSE Loss Curve**.
 
-    initial weights
-    ['0.30', '0.27', '0.75']
-    ['0.92', '0.61', '0.54']
-    ['0.98', '0.13', '0.01']
-    last weights
-    ['5.18', '5.13', '2.25']
-    ['4.92', '4.81', '7.48']
-    ['7.47', '-7.72', '3.58']
-    outputs
-    ['0.05', '0.96', '0.95', '0.04']
-    iteration: 3420, totalError: 0.19 / 4 = 0.05
-    decision boundaries (ax+by+c=0)
-    5.18x + 5.13y + 2.25 = 0
-    4.92x + 4.81y + 7.48 = 0
-    7.47x + -7.72y + 3.58 = 0
+---
 
-![ANN XOR Output](https://github.com/gokercebeci/ann/blob/master/ann-output-xor.png)
+## Local Development
 
-####Sample Input:
+```bash
+bun install
+bun run dev      # Hot-reloading lab
+bun run verify   # Typecheck + unit tests + production build
+```
 
-    dataset = [[0.30, 3.5, 0], [0.35, 3.3, 0], [0.40, 3.6, 0], [1.20, 2.35, 0], [1.40, 2.15, 0], [1.40, 2.25, 0],
-               [1.55, 2.7, 0], [2.15, 1.45, 0], [3.00, 0.65, 0], [3.40, 0.8, 0], [4.20, 1, 0], [4.25, 1.2, 0],
-               [4.40, 1.45, 0], [4.60, 1.6, 0], [5.30, 1.9, 0], [5.55, 2.15, 0], [5.65, 2.2, 0], [5.85, 2.6, 0],
-               [5.90, 2.75, 0], [5.95, 2.1, 0], [2.80, 1.5, 1], [2.85, 2.45, 1], [2.90, 2, 1], [3.00, 1.75, 1],
-               [3.00, 2.25, 1], [3.10, 2.05, 1], [3.30, 1.55, 1], [3.35, 1.7, 1], [3.35, 1.85, 1], [3.45, 1.7, 1]]
+## Legacy 2014 Archive
 
-  
-####Sample Output:
-  
-    initial weights
-    ['0.77', '0.12', '0.73']
-    ['0.92', '0.25', '0.55']
-    ['0.10', '0.43', '0.58']
-    last weights
-    ['3.53', '-5.07', '5.42']
-    ['3.35', '-0.45', '7.17']
-    ['-7.90', '8.03', '3.91']
-    outputs
-    ['0.02', '0.02', '0.02', '0.02', '0.02', '0.02', '0.03', '0.24', '0.04', '0.03', '0.02', '0.03', '0.04', '0.04', '0.03',        '0.03', '0.03', '0.06', '0.09', '0.02', '0.91', '0.91', '0.94', '0.96', '0.96', '0.97', '0.93', '0.95', '0.97', '0.95']
-    iteration: 349, totalError: 1.49 / 30 = 0.05
-    decision boundaries (ax+by+c=0)
-    3.53x + -5.07y + 5.42 = 0
-    3.35x + -0.45y + 7.17 = 0
-    -7.90x + 8.03y + 3.91 = 0
-    
-    
-![ANN Output](https://github.com/gokercebeci/ann/blob/master/ann-output.png)
+The original November 2014 Python 2 + Matplotlib script and output figures are preserved intact in the [`legacy-2014`](https://github.com/gokerDEV/ann/tree/legacy-2014) branch and [`v1.0.0-legacy`](https://github.com/gokerDEV/ann/releases/tag/v1.0.0-legacy) git tag.
 
-License
--------
-Absolutely, it is totally open source and under [MIT License](https://github.com/gokercebeci/ann/blob/master/LICENSE "MIT License") 
+---
+
+This is part of my ["The Return of the Living Dead"](https://goker.me/the-return-of-the-living-dead) project — returning 10+ year-old projects back to life with vibecoding (Gemini).
+
+If you love free and open source software, [support me on GitHub](https://github.com/sponsors/gokerDEV).
+
+---
+<p>
+  <a href="https://goker.dev">
+    <img src="https://raw.githubusercontent.com/gokerDEV/ann/master/assets/logo.svg" height="28" alt="goker" align="right" />
+  </a>
+</p>
